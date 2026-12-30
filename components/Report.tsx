@@ -116,7 +116,7 @@ export default function Report({ address, initial, justLaunchedTx }: { address: 
       <div className="card small muted addr">
         <div>Pool <a className="link" href={explorerAddress(data.pool)} target="_blank" rel="noreferrer">{data.pool}</a></div>
         <div>Token <a className="link" href={explorerAddress(data.mint)} target="_blank" rel="noreferrer">{data.mint}</a></div>
-        <div>Read from Solana devnet at {new Date(data.fetchedAt).toLocaleString()} · <button className="linkbtn" onClick={refresh}>{loading ? 'refreshing…' : 'refresh'}</button></div>
+        <div suppressHydrationWarning>Read from Solana devnet at {new Date(data.fetchedAt).toLocaleString()} · <button className="linkbtn" onClick={refresh}>{loading ? 'refreshing…' : 'refresh'}</button></div>
         <div className="mt">How the grade works: 4 launch rules are scored 0–100 (curve & supply 20%, graduation 20%, fees 25%, liquidity lock 35%). One very weak rule caps the grade at C. <Link className="link" href="/about">More</Link></div>
       </div>
     </div>

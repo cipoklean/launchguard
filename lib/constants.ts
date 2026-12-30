@@ -7,7 +7,7 @@ export const DBC_PROGRAM_ID = 'dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN'
 export const FAUCET_URL = 'https://faucet.solana.com'
 
 /** The devnet pool created by the LaunchGuard test launch. Shown by "Try an example". */
-export const EXAMPLE_POOL = process.env?.NEXT_PUBLIC_EXAMPLE_POOL || ''
+export const EXAMPLE_POOL = process.env?.NEXT_PUBLIC_EXAMPLE_POOL || 'kCgRZ8wX4LJRUdeeP6ysUgTEU1RLijKm6FMgvzRifM3'
 
 export function explorerTx(sig: string) {
   return `https://explorer.solana.com/tx/${sig}?cluster=devnet`
