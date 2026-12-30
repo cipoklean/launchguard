@@ -25,8 +25,7 @@ const keypairPath = arg('keypair', process.env.KEYPAIR || './devnet-keypair.json
 const name = arg('name', 'LaunchGuard Test')!
 const symbol = arg('symbol', 'LGT')!
 const image = arg('image', '')!
-const siteArg = arg('site', process.env.LAUNCHGUARD_URL || '')
-const site = (siteArg || 'https://raw.githubusercontent.com/cipoklean/launchguard/main/public').replace(/\/$/, '')
+const site = (arg('site', process.env.LAUNCHGUARD_URL || 'https://launchguard-orcin.vercel.app') as string).replace(/\/$/, '')
 const buy = Number(arg('buy', '0'))
 if (!RPC_URL.includes('devnet') && !process.env.LAUNCHGUARD_I_KNOW) {
   console.error('Refusing: RPC is not devnet.')
@@ -37,10 +36,7 @@ const kp = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(keypair
 const wallet = kp.publicKey.toBase58()
 const uriArg = arg('uri', '')
 const uri =
-  uriArg ||
-  (siteArg
-    ? `${site}/api/meta?n=${encodeURIComponent(name)}&s=${encodeURIComponent(symbol)}${image ? `&i=${encodeURIComponent(image)}` : ''}`
-    : `${site}/meta/lgfair.json`) // no site given: generic LaunchGuard metadata hosted on GitHub
+  uriArg || `${site}/api/meta?n=${encodeURIComponent(name)}&s=${encodeURIComponent(symbol)}${image ? `&i=${encodeURIComponent(image)}` : ''}`
 
 console.log(`Wallet:  ${wallet}`)
 console.log(`Token:   ${name} ($${symbol})`)
@@ -69,5 +65,4 @@ const g = gradeLaunch(data)
 console.log(`\nLaunchGuard grade: ${g.letter} (${g.score}/100)`)
 console.log(g.verdict)
 for (const c of g.cards) console.log(`  ${c.emoji} ${c.title}: ${c.letter} (${c.score}) – ${c.headline}`)
-if (siteArg) console.log(`\nReport: ${site}/grade/${p.pool}`)
-else console.log(`\nFull report: npx tsx scripts/grade.ts ${p.pool}`)
+console.log(`\nReport: ${site}/grade/${p.pool}`)

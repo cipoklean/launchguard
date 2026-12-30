@@ -6,8 +6,8 @@ LaunchGuard reads a token launch on Meteora's **Dynamic Bonding Curve (DBC)** st
 
 It also lets you **launch your own token on devnet** with fair settings already switched on, in one wallet approval, and then shows you your own grade.
 
-- Live app (devnet): __LIVE_URL__
-- Example report: __LIVE_URL__/grade/kCgRZ8wX4LJRUdeeP6ysUgTEU1RLijKm6FMgvzRifM3
+- Live app (devnet): https://launchguard-orcin.vercel.app
+- Example report: https://launchguard-orcin.vercel.app/grade/kCgRZ8wX4LJRUdeeP6ysUgTEU1RLijKm6FMgvzRifM3
 
 > Devnet only. Play money. LaunchGuard checks a launch's *rules*, not the people behind it. Not financial advice.
 
