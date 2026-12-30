@@ -3,6 +3,7 @@
  * then print the tx, explorer link and the LaunchGuard grade.
  *
  *   npx tsx scripts/launch-devnet.ts --keypair ./devnet-keypair.json --name "My Token" --symbol MYT [--image https://...] [--buy 0.1]
+ *   [--site https://your-launchguard-url] [--uri https://.../metadata.json]
  *
  * Devnet only. Never point this at a wallet that holds real money.
  */
@@ -33,7 +34,8 @@ if (!RPC_URL.includes('devnet') && !process.env.LAUNCHGUARD_I_KNOW) {
 
 const kp = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(keypairPath, 'utf8'))))
 const wallet = kp.publicKey.toBase58()
-const uri = `${site}/api/meta?n=${encodeURIComponent(name)}&s=${encodeURIComponent(symbol)}${image ? `&i=${encodeURIComponent(image)}` : ''}`
+const uriArg = arg('uri', '')
+const uri = uriArg || `${site}/api/meta?n=${encodeURIComponent(name)}&s=${encodeURIComponent(symbol)}${image ? `&i=${encodeURIComponent(image)}` : ''}`
 
 console.log(`Wallet:  ${wallet}`)
 console.log(`Token:   ${name} ($${symbol})`)

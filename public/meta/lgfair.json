@@ -1,0 +1,8 @@
+{
+  "name": "LaunchGuard Fair",
+  "symbol": "LGFAIR",
+  "description": "Test token launched on Solana devnet with LaunchGuard fair-launch defaults (Meteora Dynamic Bonding Curve). Play money.",
+  "image": "https://raw.githubusercontent.com/cipoklean/launchguard/main/public/token.png",
+  "external_url": "https://github.com/cipoklean/launchguard",
+  "properties": { "files": [{ "uri": "https://raw.githubusercontent.com/cipoklean/launchguard/main/public/token.png", "type": "image/png" }], "category": "image" }
+}
