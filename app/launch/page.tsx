@@ -7,6 +7,7 @@ import ConnectButton from '@/components/ConnectButton'
 import { prepareLaunch, FAIR_DEFAULTS } from '@/lib/launch'
 import { sendAndConfirm } from '@/lib/send'
 import { FAUCET_URL, explorerTx } from '@/lib/constants'
+import Icon from '@/components/Icon'
 
 type Step = 'idle' | 'building' | 'signing' | 'sending' | 'done' | 'error'
 
@@ -94,13 +95,17 @@ export default function LaunchPage() {
 
   return (
     <div className="launch">
-      <section className="intro">
-        <h1>Launch a fair token on devnet</h1>
-        <p className="muted">One wallet signature creates the launch rules and your token on Meteora’s bonding curve. Play money only.</p>
+      <section className="intro enter">
+        <p className="eyebrow">Launch · Devnet</p>
+        <h1>Launch a <span className="glow-text">fair token</span> on devnet</h1>
+        <p className="lede">One wallet signature creates the launch rules and your token on Meteora’s bonding curve. Play money only.</p>
       </section>
 
       <div className="card note">
-        <b>💧 You need a little devnet SOL (free)</b>
+        <div className="notehead">
+          <span className="iconchip amber"><Icon name="drop" size={18} /></span>
+          <b>You need a little devnet SOL (free)</b>
+        </div>
         <p className="small">
           Launching costs about 0.03 devnet SOL. Set your wallet to <b>Devnet</b> (Phantom: Settings → Developer Settings →
           Testnet Mode → Solana Devnet), then get free SOL at{' '}
@@ -108,7 +113,7 @@ export default function LaunchPage() {
         </p>
         {publicKey && (
           <p className="small">
-            Your address: <code className="break">{publicKey.toBase58()}</code>{' '}
+            Your address: <code className="break mono">{publicKey.toBase58()}</code>{' '}
             <button className="linkbtn" onClick={() => navigator.clipboard?.writeText(publicKey.toBase58())}>copy</button>
             <br />
             Devnet balance: <b>{balance == null ? '…' : `${balance.toFixed(3)} SOL`}</b>
@@ -128,15 +133,15 @@ export default function LaunchPage() {
         </div>
       )}
 
-      <div className="card">
+      <div className="card step">
         <div className="row between">
-          <b>1. Connect wallet</b>
+          <div className="stephead"><span className="stepnum">1</span><b>Connect wallet</b></div>
           <ConnectButton />
         </div>
       </div>
 
-      <div className="card">
-        <b>2. Your token</b>
+      <div className="card step">
+        <div className="stephead"><span className="stepnum">2</span><b>Your token</b></div>
         <label className="small muted" htmlFor="n">Name</label>
         <input id="n" className="input" maxLength={32} placeholder="Owerri Farm Harvest" value={name} onChange={(e) => setName(e.target.value)} />
         <label className="small muted" htmlFor="s">Symbol (letters/numbers, max 10)</label>
@@ -152,12 +157,12 @@ export default function LaunchPage() {
       </div>
 
       <div className="card">
-        <b>Fair-launch defaults (built in)</b>
-        <ul className="plain dots small">
-          <li>🛡️ Anti-bot fee: starts at {FAIR_DEFAULTS.startingFeeBps / 100}% and slides to {FAIR_DEFAULTS.endingFeeBps / 100}% over {FAIR_DEFAULTS.feeDurationSeconds / 60} minutes.</li>
-          <li>📈 {(FAIR_DEFAULTS.totalSupply / 1e9).toFixed(0)} billion tokens, no team stash. Everyone buys from the same price curve.</li>
-          <li>🎓 Graduates to a Meteora DAMM v2 pool at {Number(threshold) || FAIR_DEFAULTS.migrationQuoteThresholdSol} SOL raised, no cut taken.</li>
-          <li>🔒 100% of the graduated pool’s liquidity locked forever. Token name & image can’t be changed.</li>
+        <div className="stephead"><span className="stepnum">3</span><b>Fair-launch rules, built in</b></div>
+        <ul className="plain rulelist small">
+          <li><Icon name="fees" size={18} /><span>Anti-bot fee: starts at {FAIR_DEFAULTS.startingFeeBps / 100}% and slides to {FAIR_DEFAULTS.endingFeeBps / 100}% over {FAIR_DEFAULTS.feeDurationSeconds / 60} minutes.</span></li>
+          <li><Icon name="curve" size={18} /><span>{(FAIR_DEFAULTS.totalSupply / 1e9).toFixed(0)} billion tokens, no team stash. Everyone buys from the same price curve.</span></li>
+          <li><Icon name="graduation" size={18} /><span>Graduates to a Meteora DAMM v2 pool at {Number(threshold) || FAIR_DEFAULTS.migrationQuoteThresholdSol} SOL raised, no cut taken.</span></li>
+          <li><Icon name="locks" size={18} /><span>100% of the graduated pool’s liquidity locked forever. Token name & image can’t be changed.</span></li>
         </ul>
       </div>
 
@@ -166,11 +171,17 @@ export default function LaunchPage() {
       </button>
       {!publicKey && <p className="small muted center">Connect a wallet to launch.</p>}
 
-      {error && <div className="card"><p className="bad">{error}</p></div>}
+      {error && (
+        <div className="card errorcard" role="alert">
+          <span className="iconchip bad"><Icon name="alert" size={18} /></span>
+          <p className="bad break">{error}</p>
+        </div>
+      )}
       {step === 'done' && sig && (
         <div className="card success">
-          <b>🎉 Launched!</b>
-          <a className="link break" href={explorerTx(sig)} target="_blank" rel="noreferrer">{explorerTx(sig)}</a>
+          <span className="iconchip good"><Icon name="check" size={18} /></span>
+          <b>Launched!</b>
+          <a className="link break mono small" href={explorerTx(sig)} target="_blank" rel="noreferrer">{explorerTx(sig)}</a>
           <p className="small muted">Opening your grade report… (pool {pool})</p>
         </div>
       )}

@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function About() {
   return (
-    <div className="card prose">
+    <div className="card prose enter">
       <h2>How the grade works</h2>
       <p>
         LaunchGuard reads four rules of a Meteora Dynamic Bonding Curve (DBC) launch from the blockchain and scores each
@@ -10,19 +10,19 @@ export default function About() {
       </p>
       <ol>
         <li>
-          <b>📈 Price curve & supply (20%)</b>: where the price is on its ladder, how close it is to graduating, and
+          <b>Price curve & supply (20%)</b>: where the price is on its ladder, how close it is to graduating, and
           whether a slice of tokens is held back for the team.
         </li>
         <li>
-          <b>🎓 Graduation (20%)</b>: how much money is needed before it moves to a normal Meteora pool (DAMM v1/v2), and
+          <b>Graduation (20%)</b>: how much money is needed before it moves to a normal Meteora pool (DAMM v1/v2), and
           whether a cut is taken when it does.
         </li>
         <li>
-          <b>🛡️ Fees (25%)</b>: the normal trading fee, whether launch-second bots pay a higher “anti-sniper” fee, and who
+          <b>Fees (25%)</b>: the normal trading fee, whether launch-second bots pay a higher “anti-sniper” fee, and who
           gets the fees.
         </li>
         <li>
-          <b>🔒 Liquidity lock (35%)</b>: after graduation, how much of the pool’s money is locked forever versus
+          <b>Liquidity lock (35%)</b>: after graduation, how much of the pool’s money is locked forever versus
           withdrawable, and whether anyone can still print tokens or edit the token.
         </li>
       </ol>
