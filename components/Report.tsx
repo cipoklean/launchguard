@@ -69,7 +69,7 @@ export default function Report({ address, initial, justLaunchedTx }: { address: 
         </div>
         <div className="herotext">
           <div className="tok">
-            {data.name || 'Unnamed token'} {data.symbol && <span className="muted">${data.symbol}</span>}
+            {data.name || 'Unnamed token'}{data.symbol && <span className="muted">{'\u00a0'}${data.symbol}</span>}
           </div>
           <p className="verdict">{g.verdict}</p>
           <div className="score muted small">Safety score {g.score}/100 · {Math.round(data.progress * 100)}% to graduation</div>
@@ -116,7 +116,7 @@ export default function Report({ address, initial, justLaunchedTx }: { address: 
       <div className="card small muted addr">
         <div>Pool <a className="link" href={explorerAddress(data.pool)} target="_blank" rel="noreferrer">{data.pool}</a></div>
         <div>Token <a className="link" href={explorerAddress(data.mint)} target="_blank" rel="noreferrer">{data.mint}</a></div>
-        <div suppressHydrationWarning>Read from Solana devnet at {new Date(data.fetchedAt).toLocaleString()} · <button className="linkbtn" onClick={refresh}>{loading ? 'refreshing…' : 'refresh'}</button></div>
+        <div suppressHydrationWarning>Read from Solana devnet at {new Date(data.fetchedAt).toLocaleString('en-GB', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'medium' })} UTC · <button className="linkbtn" onClick={refresh}>{loading ? 'refreshing…' : 'refresh'}</button></div>
         <div className="mt">How the grade works: 4 launch rules are scored 0–100 (curve & supply 20%, graduation 20%, fees 25%, liquidity lock 35%). One very weak rule caps the grade at C. <Link className="link" href="/about">More</Link></div>
       </div>
     </div>
