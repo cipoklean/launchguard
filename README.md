@@ -7,7 +7,8 @@ LaunchGuard reads a token launch on Meteora's **Dynamic Bonding Curve (DBC)** st
 It also lets you **launch your own token on devnet** with fair settings already switched on, in one wallet approval, and then shows you your own grade.
 
 - Live app (devnet): https://launchguard-orcin.vercel.app
-- Example report: https://launchguard-orcin.vercel.app/grade/kCgRZ8wX4LJRUdeeP6ysUgTEU1RLijKm6FMgvzRifM3
+- Example report ($GOF, launched from Phantom on devnet, grade A): https://launchguard-orcin.vercel.app/grade/CXMesQsUe5mgrvEYihX2fNRHX2WBotC7zdo5hQQoZwMC
+- Its launch transaction: https://explorer.solana.com/tx/XBaxzDB3jQMJdWGQc9jfyMGhwPR2CVdDSvXBFX7em9a2gSmF2DhBdfuFxrG2METNg5bBrJrV9o1myCXHGvfbuYi?cluster=devnet
 
 > Devnet only. Play money. LaunchGuard checks a launch's *rules*, not the people behind it. Not financial advice.
 
@@ -82,7 +83,7 @@ There's also a JSON API: `GET /api/grade?address=<pool-or-mint>`.
 
 1. Install **Phantom** (or Solflare) on your phone or browser.
 2. Switch it to devnet. Phantom: *Settings → Developer Settings → Testnet Mode → Solana Devnet*.
-3. Get free devnet SOL at **https://faucet.solana.com** (paste your wallet address, pick devnet). About 0.05 SOL is enough.
+3. Get free devnet SOL at **https://faucet.solana.com** (paste your wallet address, pick devnet). A launch costs about 0.03 devnet SOL, so 0.05 is plenty.
 4. Open the LaunchGuard site. On a phone, open it **inside Phantom's browser** (the 🌐 tab), or tap "Open in Phantom" on the Launch page.
 5. Go to **Launch**, connect, type a name and symbol (image URL optional) and press **Launch on devnet**. Approve once in your wallet.
 6. You get the transaction link on Solana Explorer and the grade report for your new token. Press **Buy** on the report to make a small devnet buy and watch the curve move.
@@ -104,9 +105,19 @@ Check the web launch code path without a browser wallet (simulates, sends nothin
 npx tsx scripts/test-launch-path.ts --keypair ./devnet-keypair.json --pool <any devnet DBC pool>
 ```
 
+## Project structure
+
+```
+app/          pages (home, grade report, launch, about) and API routes
+components/   UI pieces (report, wallet connect, buy button, header)
+lib/          grading, chain reads, launch and transaction building
+scripts/      CLI: grade, devnet launch, launch-path test
+public/       default token image
+```
+
 ## How it's built
 
-- Next.js 15 (App Router), mobile-first dark UI.
+- Next.js 15 (App Router), React 19, TypeScript. Mobile-first, with a two-column layout on desktop.
 - `@meteora-ag/dynamic-bonding-curve-sdk` v3 (Solana Kit) for reading pools/configs, building the curve (`buildCurve`), `createConfigAndPool` and swaps.
 - `@solana/wallet-adapter` (Phantom, Solflare, Wallet Standard incl. Phantom's in-app browser and Android Mobile Wallet Adapter).
 - The SDK's Kit instructions are compiled into a `VersionedTransaction`; the web app and the CLI share that same code (`lib/launch.ts`, `lib/tx.ts`). The wallet signs first, then the two fresh keys (config and mint) sign in the browser.
