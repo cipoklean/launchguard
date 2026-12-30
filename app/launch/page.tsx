@@ -101,90 +101,96 @@ export default function LaunchPage() {
         <p className="lede">One wallet signature creates the launch rules and your token on Meteora’s bonding curve. Play money only.</p>
       </section>
 
-      <div className="card note">
-        <div className="notehead">
-          <span className="iconchip amber"><Icon name="drop" size={18} /></span>
-          <b>You need a little devnet SOL (free)</b>
-        </div>
-        <p className="small">
-          Launching costs about 0.03 devnet SOL. Set your wallet to <b>Devnet</b> (Phantom: Settings → Developer Settings →
-          Testnet Mode → Solana Devnet), then get free SOL at{' '}
-          <a className="link" href={FAUCET_URL} target="_blank" rel="noreferrer">faucet.solana.com</a>.
-        </p>
-        {publicKey && (
-          <p className="small">
-            Your address: <code className="break mono">{publicKey.toBase58()}</code>{' '}
-            <button className="linkbtn" onClick={() => navigator.clipboard?.writeText(publicKey.toBase58())}>copy</button>
-            <br />
-            Devnet balance: <b>{balance == null ? '…' : `${balance.toFixed(3)} SOL`}</b>
-            {balance != null && balance < 0.05 && <span className="bad"> (too low, use the faucet)</span>}
-          </p>
-        )}
-      </div>
+      <div className="launchgrid">
+        <div className="launchmain">
+          <div className="card note">
+            <div className="notehead">
+              <span className="iconchip amber"><Icon name="drop" size={18} /></span>
+              <b>You need a little devnet SOL (free)</b>
+            </div>
+            <p className="small">
+              Launching costs about 0.03 devnet SOL. Set your wallet to <b>Devnet</b> (Phantom: Settings → Developer Settings →
+              Testnet Mode → Solana Devnet), then get free SOL at{' '}
+              <a className="link" href={FAUCET_URL} target="_blank" rel="noreferrer">faucet.solana.com</a>.
+            </p>
+            {publicKey && (
+              <p className="small">
+                Your address: <code className="break mono">{publicKey.toBase58()}</code>{' '}
+                <button className="linkbtn" onClick={() => navigator.clipboard?.writeText(publicKey.toBase58())}>copy</button>
+                <br />
+                Devnet balance: <b>{balance == null ? '…' : `${balance.toFixed(3)} SOL`}</b>
+                {balance != null && balance < 0.05 && <span className="bad"> (too low, use the faucet)</span>}
+              </p>
+            )}
+          </div>
 
-      {!publicKey && isMobile && !hasInjected && (
-        <div className="card">
-          <b>On your phone?</b>
-          <p className="small muted">Open this page inside your wallet app’s browser, then connect.</p>
-          <div className="row wrap-row">
-            <a className="btn" href={phantomLink}>Open in Phantom</a>
-            <a className="btn ghost" href={solflareLink}>Open in Solflare</a>
+          {!publicKey && isMobile && !hasInjected && (
+            <div className="card">
+              <b>On your phone?</b>
+              <p className="small muted">Open this page inside your wallet app’s browser, then connect.</p>
+              <div className="row wrap-row">
+                <a className="btn" href={phantomLink}>Open in Phantom</a>
+                <a className="btn ghost" href={solflareLink}>Open in Solflare</a>
+              </div>
+            </div>
+          )}
+
+          <div className="card step">
+            <div className="row between">
+              <div className="stephead"><span className="stepnum">1</span><b>Connect wallet</b></div>
+              <ConnectButton />
+            </div>
+          </div>
+
+          <div className="card step">
+            <div className="stephead"><span className="stepnum">2</span><b>Your token</b></div>
+            <label className="small muted" htmlFor="n">Name</label>
+            <input id="n" className="input" maxLength={32} placeholder="Owerri Farm Harvest" value={name} onChange={(e) => setName(e.target.value)} />
+            <label className="small muted" htmlFor="s">Symbol (letters/numbers, max 10)</label>
+            <input id="s" className="input" maxLength={10} placeholder="HARVEST" value={symbol} onChange={(e) => setSymbol(e.target.value.toUpperCase())} />
+            {symbol && !validSymbol && <p className="bad small">Use only letters and numbers.</p>}
+            <label className="small muted" htmlFor="i">Image URL (optional)</label>
+            <input id="i" className="input" inputMode="url" placeholder="https://…/logo.png" value={image} onChange={(e) => setImage(e.target.value)} />
+            <details className="adv">
+              <summary className="small muted">Advanced</summary>
+              <label className="small muted" htmlFor="t">Graduation finish line (devnet SOL)</label>
+              <input id="t" className="input short" inputMode="decimal" value={threshold} onChange={(e) => setThreshold(e.target.value)} />
+            </details>
           </div>
         </div>
-      )}
 
-      <div className="card step">
-        <div className="row between">
-          <div className="stephead"><span className="stepnum">1</span><b>Connect wallet</b></div>
-          <ConnectButton />
-        </div>
+        <aside className="launchside">
+          <div className="card">
+            <div className="stephead"><span className="stepnum">3</span><b>Fair-launch rules, built in</b></div>
+            <ul className="plain rulelist small">
+              <li><Icon name="fees" size={18} /><span>Anti-bot fee: starts at {FAIR_DEFAULTS.startingFeeBps / 100}% and slides to {FAIR_DEFAULTS.endingFeeBps / 100}% over {FAIR_DEFAULTS.feeDurationSeconds / 60} minutes.</span></li>
+              <li><Icon name="curve" size={18} /><span>{(FAIR_DEFAULTS.totalSupply / 1e9).toFixed(0)} billion tokens, no team stash. Everyone buys from the same price curve.</span></li>
+              <li><Icon name="graduation" size={18} /><span>Graduates to a Meteora DAMM v2 pool at {Number(threshold) || FAIR_DEFAULTS.migrationQuoteThresholdSol} SOL raised, no cut taken.</span></li>
+              <li><Icon name="locks" size={18} /><span>100% of the graduated pool’s liquidity locked forever. Token name & image can’t be changed.</span></li>
+            </ul>
+          </div>
+
+          <button className="btn big" disabled={!canLaunch} onClick={launch}>
+            {step === 'building' ? 'Preparing…' : step === 'signing' ? 'Approve in your wallet…' : step === 'sending' ? 'Launching on devnet…' : 'Launch on devnet'}
+          </button>
+          {!publicKey && <p className="small muted center">Connect a wallet to launch.</p>}
+
+          {error && (
+            <div className="card errorcard" role="alert">
+              <span className="iconchip bad"><Icon name="alert" size={18} /></span>
+              <p className="bad break">{error}</p>
+            </div>
+          )}
+          {step === 'done' && sig && (
+            <div className="card success">
+              <span className="iconchip good"><Icon name="check" size={18} /></span>
+              <b>Launched!</b>
+              <a className="link break mono small" href={explorerTx(sig)} target="_blank" rel="noreferrer">{explorerTx(sig)}</a>
+              <p className="small muted">Opening your grade report… (pool {pool})</p>
+            </div>
+          )}
+        </aside>
       </div>
-
-      <div className="card step">
-        <div className="stephead"><span className="stepnum">2</span><b>Your token</b></div>
-        <label className="small muted" htmlFor="n">Name</label>
-        <input id="n" className="input" maxLength={32} placeholder="Owerri Farm Harvest" value={name} onChange={(e) => setName(e.target.value)} />
-        <label className="small muted" htmlFor="s">Symbol (letters/numbers, max 10)</label>
-        <input id="s" className="input" maxLength={10} placeholder="HARVEST" value={symbol} onChange={(e) => setSymbol(e.target.value.toUpperCase())} />
-        {symbol && !validSymbol && <p className="bad small">Use only letters and numbers.</p>}
-        <label className="small muted" htmlFor="i">Image URL (optional)</label>
-        <input id="i" className="input" inputMode="url" placeholder="https://…/logo.png" value={image} onChange={(e) => setImage(e.target.value)} />
-        <details className="adv">
-          <summary className="small muted">Advanced</summary>
-          <label className="small muted" htmlFor="t">Graduation finish line (devnet SOL)</label>
-          <input id="t" className="input short" inputMode="decimal" value={threshold} onChange={(e) => setThreshold(e.target.value)} />
-        </details>
-      </div>
-
-      <div className="card">
-        <div className="stephead"><span className="stepnum">3</span><b>Fair-launch rules, built in</b></div>
-        <ul className="plain rulelist small">
-          <li><Icon name="fees" size={18} /><span>Anti-bot fee: starts at {FAIR_DEFAULTS.startingFeeBps / 100}% and slides to {FAIR_DEFAULTS.endingFeeBps / 100}% over {FAIR_DEFAULTS.feeDurationSeconds / 60} minutes.</span></li>
-          <li><Icon name="curve" size={18} /><span>{(FAIR_DEFAULTS.totalSupply / 1e9).toFixed(0)} billion tokens, no team stash. Everyone buys from the same price curve.</span></li>
-          <li><Icon name="graduation" size={18} /><span>Graduates to a Meteora DAMM v2 pool at {Number(threshold) || FAIR_DEFAULTS.migrationQuoteThresholdSol} SOL raised, no cut taken.</span></li>
-          <li><Icon name="locks" size={18} /><span>100% of the graduated pool’s liquidity locked forever. Token name & image can’t be changed.</span></li>
-        </ul>
-      </div>
-
-      <button className="btn big" disabled={!canLaunch} onClick={launch}>
-        {step === 'building' ? 'Preparing…' : step === 'signing' ? 'Approve in your wallet…' : step === 'sending' ? 'Launching on devnet…' : 'Launch on devnet'}
-      </button>
-      {!publicKey && <p className="small muted center">Connect a wallet to launch.</p>}
-
-      {error && (
-        <div className="card errorcard" role="alert">
-          <span className="iconchip bad"><Icon name="alert" size={18} /></span>
-          <p className="bad break">{error}</p>
-        </div>
-      )}
-      {step === 'done' && sig && (
-        <div className="card success">
-          <span className="iconchip good"><Icon name="check" size={18} /></span>
-          <b>Launched!</b>
-          <a className="link break mono small" href={explorerTx(sig)} target="_blank" rel="noreferrer">{explorerTx(sig)}</a>
-          <p className="small muted">Opening your grade report… (pool {pool})</p>
-        </div>
-      )}
     </div>
   )
 }

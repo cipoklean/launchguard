@@ -18,34 +18,36 @@ export default function Home() {
   const go = (a: string) => a.trim() && router.push(`/grade/${a.trim()}`)
   return (
     <div className="home">
-      <section className="intro enter">
-        <p className="eyebrow">Meteora launch checker · Devnet</p>
-        <h1>
-          Is this launch <span className="glow-text">fair and safe</span> for me?
-        </h1>
-        <p className="lede">
-          Paste a Meteora bonding-curve token. LaunchGuard reads its launch rules straight from Solana and gives you a grade
-          from A to F, in everyday words.
-        </p>
-      </section>
-      <form
-        className="card search enter d1"
-        onSubmit={(e) => {
-          e.preventDefault()
-          go(v)
-        }}
-      >
-        <label className="fieldlabel" htmlFor="addr">Pool address or token mint</label>
-        <input id="addr" className="input mono" placeholder="e.g. 6WVF…wTVH" value={v} onChange={(e) => setV(e.target.value)} autoComplete="off" spellCheck={false} />
-        <div className="actions">
-          <button className="btn" type="submit" disabled={!v.trim()}>
-            Grade it <Icon name="arrow" size={18} />
-          </button>
-          {EXAMPLE_POOL && (
-            <button className="btn ghost" type="button" onClick={() => go(EXAMPLE_POOL)}>Try an example</button>
-          )}
-        </div>
-      </form>
+      <div className="homehero">
+        <section className="intro enter">
+          <p className="eyebrow">Meteora launch checker · Devnet</p>
+          <h1>
+            Is this launch <span className="glow-text">fair and safe</span> for me?
+          </h1>
+          <p className="lede">
+            Paste a Meteora bonding-curve token. LaunchGuard reads its launch rules straight from Solana and gives you a grade
+            from A to F, in everyday words.
+          </p>
+        </section>
+        <form
+          className="card search enter d1"
+          onSubmit={(e) => {
+            e.preventDefault()
+            go(v)
+          }}
+        >
+          <label className="fieldlabel" htmlFor="addr">Pool address or token mint</label>
+          <input id="addr" className="input mono" placeholder="e.g. 6WVF…wTVH" value={v} onChange={(e) => setV(e.target.value)} autoComplete="off" spellCheck={false} />
+          <div className="actions">
+            <button className="btn" type="submit" disabled={!v.trim()}>
+              Grade it <Icon name="arrow" size={18} />
+            </button>
+            {EXAMPLE_POOL && (
+              <button className="btn ghost" type="button" onClick={() => go(EXAMPLE_POOL)}>Try an example</button>
+            )}
+          </div>
+        </form>
+      </div>
 
       <section className="rules enter d2" aria-label="What gets graded">
         <h2 className="sectionlabel">Four rules, one grade</h2>

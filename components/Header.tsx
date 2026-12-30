@@ -19,15 +19,17 @@ function Mark() {
 export default function Header() {
   return (
     <header className="hdr">
-      <Link href="/" className="brand" aria-label="LaunchGuard home">
-        <Mark />
-        <span className="brandname">LaunchGuard</span>
-        <span className="pill">devnet</span>
-      </Link>
-      <nav>
-        <Link href="/">Grade</Link>
-        <Link href="/launch">Launch</Link>
-      </nav>
+      <div className="hdrin">
+        <Link href="/" className="brand" aria-label="LaunchGuard home">
+          <Mark />
+          <span className="brandname">LaunchGuard</span>
+          <span className="pill">devnet</span>
+        </Link>
+        <nav>
+          <Link href="/">Grade</Link>
+          <Link href="/launch">Launch</Link>
+        </nav>
+      </div>
     </header>
   )
 }

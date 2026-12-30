@@ -80,80 +80,88 @@ export default function Report({ address, initial, justLaunchedTx }: { address: 
           </div>
         </div>
       )}
-      <section className="hero" style={{ ['--g' as any]: c, ['--score' as any]: g.score }} aria-label={`Grade ${g.letter}, safety score ${g.score} out of 100`}>
-        <div className="ring" aria-hidden="true">
-          <div className="ringglow" />
-          <span className="letter">{g.letter}</span>
-        </div>
-        <div className="scoreline">
-          <span className="scorenum">{g.score}</span>
-          <span className="muted">/100 safety score</span>
-        </div>
-        <div className="tok">
-          {data.name || 'Unnamed token'}
-          {data.symbol && <span className="sym">{'\u00a0'}${data.symbol}</span>}
-        </div>
-        <p className="verdict">{g.verdict}</p>
-      </section>
+      <div className="reportgrid">
+        <aside className="reportside">
+          <section className="hero" style={{ ['--g' as any]: c, ['--score' as any]: g.score }} aria-label={`Grade ${g.letter}, safety score ${g.score} out of 100`}>
+            <div className="ring" aria-hidden="true">
+              <div className="ringglow" />
+              <span className="letter">{g.letter}</span>
+            </div>
+            <div className="scoreline">
+              <span className="scorenum">{g.score}</span>
+              <span className="muted">/100 safety score</span>
+            </div>
+            <div className="tok">
+              {data.name || 'Unnamed token'}
+              {data.symbol && <span className="sym">{'\u00a0'}${data.symbol}</span>}
+            </div>
+            <p className="verdict">{g.verdict}</p>
+          </section>
 
-      <div className="gradbar">
-        <div className="gradbar-top">
-          <span className="small muted">Road to graduation</span>
-          <span className="small mono">{pct}%</span>
-        </div>
-        <div className="progress">
-          <div className="bar" style={{ width: `${Math.max(2, data.progress * 100)}%` }} />
-        </div>
-      </div>
+          <div className="gradbar">
+            <div className="gradbar-top">
+              <span className="small muted">Road to graduation</span>
+              <span className="small mono">{pct}%</span>
+            </div>
+            <div className="progress">
+              <div className="bar" style={{ width: `${Math.max(2, data.progress * 100)}%` }} />
+            </div>
+          </div>
+        </aside>
 
-      <div className="card">
-        <h3>Who this suits</h3>
-        <ul className="plain marks">
-          {g.suits.map((s) => (
-            <li key={s}><span className="mark good"><Icon name="check" size={14} /></span>{s}</li>
-          ))}
-        </ul>
-        {g.watchOut.length > 0 && (
-          <>
-            <h3 className="mt">Watch out</h3>
+        <div className="reportmain">
+          <div className="card">
+            <h3>Who this suits</h3>
             <ul className="plain marks">
-              {g.watchOut.map((s) => (
-                <li key={s}><span className="mark warn"><Icon name="alert" size={14} /></span>{s}</li>
+              {g.suits.map((s) => (
+                <li key={s}><span className="mark good"><Icon name="check" size={14} /></span>{s}</li>
               ))}
             </ul>
-          </>
-        )}
-      </div>
+            {g.watchOut.length > 0 && (
+              <>
+                <h3 className="mt">Watch out</h3>
+                <ul className="plain marks">
+                  {g.watchOut.map((s) => (
+                    <li key={s}><span className="mark warn"><Icon name="alert" size={14} /></span>{s}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
 
-      <h2 className="sectionlabel">The four launch rules</h2>
-      {g.cards.map((card) => (
-        <details className="card mech" key={card.key} open style={{ ['--g' as any]: COLORS[card.letter] }}>
-          <summary>
-            <span className="iconchip"><Icon name={card.key} size={18} /></span>
-            <span className="mtitle">{card.title}</span>
-            <span className="badge">{card.letter}</span>
-            <Icon name="chevron" size={18} className="chev" />
-          </summary>
-          <p className="headline">{card.headline}</p>
-          <ul className="plain dots">{card.points.map((p) => <li key={p}>{p}</li>)}</ul>
-          <div className="nums">
-            {card.numbers.map((n) => (
-              <div key={n.label}>
-                <span className="muted small">{n.label}</span>
-                <b>{n.value}</b>
-              </div>
+          <h2 className="sectionlabel">The four launch rules</h2>
+          <div className="mechgrid">
+            {g.cards.map((card) => (
+              <details className="card mech" key={card.key} open style={{ ['--g' as any]: COLORS[card.letter] }}>
+                <summary>
+                  <span className="iconchip"><Icon name={card.key} size={18} /></span>
+                  <span className="mtitle">{card.title}</span>
+                  <span className="badge">{card.letter}</span>
+                  <Icon name="chevron" size={18} className="chev" />
+                </summary>
+                <p className="headline">{card.headline}</p>
+                <ul className="plain dots">{card.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                <div className="nums">
+                  {card.numbers.map((n) => (
+                    <div key={n.label}>
+                      <span className="muted small">{n.label}</span>
+                      <b>{n.value}</b>
+                    </div>
+                  ))}
+                </div>
+              </details>
             ))}
           </div>
-        </details>
-      ))}
 
-      {!data.isMigrated && <BuyButton pool={data.pool} onDone={refresh} />}
+          {!data.isMigrated && <BuyButton pool={data.pool} onDone={refresh} />}
 
-      <div className="card small muted addr">
-        <div className="addrrow"><span className="addrkey">Pool</span><a className="link mono" href={explorerAddress(data.pool)} target="_blank" rel="noreferrer">{data.pool}</a></div>
-        <div className="addrrow"><span className="addrkey">Token</span><a className="link mono" href={explorerAddress(data.mint)} target="_blank" rel="noreferrer">{data.mint}</a></div>
-        <div suppressHydrationWarning className="mt">Read from Solana devnet at {new Date(data.fetchedAt).toLocaleString('en-GB', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'medium' })} UTC · <button className="linkbtn" onClick={refresh}>{loading ? 'refreshing…' : 'refresh'}</button></div>
-        <div className="mt">How the grade works: 4 launch rules are scored 0–100 (curve & supply 20%, graduation 20%, fees 25%, liquidity lock 35%). One very weak rule caps the grade at C. <Link className="link" href="/about">More</Link></div>
+          <div className="card small muted addr">
+            <div className="addrrow"><span className="addrkey">Pool</span><a className="link mono" href={explorerAddress(data.pool)} target="_blank" rel="noreferrer">{data.pool}</a></div>
+            <div className="addrrow"><span className="addrkey">Token</span><a className="link mono" href={explorerAddress(data.mint)} target="_blank" rel="noreferrer">{data.mint}</a></div>
+            <div suppressHydrationWarning className="mt">Read from Solana devnet at {new Date(data.fetchedAt).toLocaleString('en-GB', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'medium' })} UTC · <button className="linkbtn" onClick={refresh}>{loading ? 'refreshing…' : 'refresh'}</button></div>
+            <div className="mt">How the grade works: 4 launch rules are scored 0–100 (curve & supply 20%, graduation 20%, fees 25%, liquidity lock 35%). One very weak rule caps the grade at C. <Link className="link" href="/about">More</Link></div>
+          </div>
+        </div>
       </div>
     </div>
   )
